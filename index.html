@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Silver Luxury Travel & Freight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:   #1E3A8A;
+      --accent:    #2563EB;
+      --light:     #93C5FD;
+      --white:     #FFFFFF;
+      --gray-bg:   #F3F4F6;
+      --gray-mid:  #D1D5DB;
+      --gray-text: #6B7280;
+      --dark:      #0F172A;
+      --shadow-sm: 0 2px 8px rgba(30,58,138,.10);
+      --shadow-md: 0 8px 32px rgba(30,58,138,.15);
+      --shadow-lg: 0 20px 60px rgba(30,58,138,.20);
+      --radius:    14px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.25);
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--light), var(--accent));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: var(--white);
+      flex-shrink: 0;
+    }
+    .logo-text { line-height: 1.1; }
+    .logo-text strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700;
+      color: var(--white);
+      letter-spacing: .04em;
+    }
+    .logo-text span {
+      font-size: .68rem; font-weight: 400;
+      color: var(--light); letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    nav { display: flex; align-items: center; gap: 6px; }
+    nav a {
+      color: rgba(255,255,255,.82);
+      text-decoration: none;
+      font-size: .88rem; font-weight: 500;
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      transition: background .2s, color .2s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    nav a:hover { background: rgba(255,255,255,.12); color: var(--white); }
+    nav a.nav-login {
+      background: var(--accent); color: var(--white);
+      padding: 8px 20px;
+    }
+    nav a.nav-login:hover { background: #1d4ed8; }
+
+    /* HERO */
+    .hero {
+      min-height: 88vh;
+      background:
+        linear-gradient(160deg, rgba(30,58,138,.88) 0%, rgba(37,99,235,.72) 55%, rgba(147,197,253,.30) 100%),
+        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1800&q=80') center/cover no-repeat;
+      display: flex; align-items: center;
+      padding: 0 5%;
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 80px;
+      background: var(--white);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .hero-content { max-width: 640px; animation: fadeUp .9s ease both; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.18);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.3);
+      color: var(--white); font-size: .82rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: 7px 16px; border-radius: 99px;
+      margin-bottom: 24px;
+    }
+    .hero-badge i { color: var(--light); }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 900; line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: normal; color: var(--light); }
+    .hero p {
+      font-size: 1.08rem; line-height: 1.7;
+      color: rgba(255,255,255,.82);
+      max-width: 500px; margin-bottom: 36px;
+    }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: var(--white);
+      border: none; border-radius: var(--radius-sm);
+      padding: 14px 32px; font-size: .95rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(37,99,235,.45);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,99,235,.5); }
+
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,.5);
+      border-radius: var(--radius-sm);
+      padding: 13px 28px; font-size: .95rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, border-color .2s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.12); border-color: var(--white); }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--white);
+      padding: 36px 5%;
+      display: flex; justify-content: center; gap: 0;
+      border-bottom: 1px solid var(--gray-mid);
+    }
+    .stat-item {
+      flex: 1; max-width: 200px;
+      text-align: center;
+      padding: 0 24px;
+      border-right: 1px solid var(--gray-mid);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--primary);
+    }
+    .stat-label { font-size: .82rem; color: var(--gray-text); font-weight: 500; margin-top: 4px; }
+
+    /* SECTION COMMON */
+    section { padding: 80px 5%; }
+    .section-label {
+      display: inline-block;
+      font-size: .78rem; font-weight: 700; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 700; color: var(--primary);
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: .98rem; color: var(--gray-text);
+      line-height: 1.7; max-width: 540px;
+      margin-bottom: 48px;
+    }
+
+    /* BOOKING SECTION */
+    .booking-section {
+      background: var(--gray-bg);
+      padding: 80px 5%;
+    }
+    .booking-card {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      padding: 48px 48px 40px;
+      max-width: 900px; margin: 0 auto;
+    }
+    .booking-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem; font-weight: 700;
+      color: var(--primary); margin-bottom: 6px;
+    }
+    .booking-card > p {
+      color: var(--gray-text); font-size: .92rem; margin-bottom: 36px;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label {
+      font-size: .82rem; font-weight: 600;
+      color: var(--primary); letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .form-group label i { margin-right: 6px; color: var(--accent); }
+
+    .form-group select {
+      appearance: none;
+      background: var(--gray-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232563EB' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 14px center;
+      border: 1.5px solid var(--gray-mid);
+      border-radius: var(--radius-sm);
+      padding: 13px 40px 13px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem; color: var(--dark);
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+    }
+
+    .booking-actions {
+      display: flex; gap: 14px; align-items: center;
+    }
+    .btn-find {
+      background: var(--primary); color: var(--white);
+      border: none; border-radius: var(--radius-sm);
+      padding: 14px 36px; font-size: .96rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s;
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 16px rgba(30,58,138,.3);
+    }
+    .btn-find:hover { background: #162d75; transform: translateY(-1px); }
+    .btn-refresh {
+      background: var(--gray-bg); color: var(--gray-text);
+      border: 1.5px solid var(--gray-mid); border-radius: var(--radius-sm);
+      padding: 13px 24px; font-size: .9rem; font-weight: 500;
+      cursor: pointer; transition: background .2s, color .2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-refresh:hover { background: var(--light); color: var(--primary); border-color: var(--light); }
+
+    /* TERMINALS */
+    .terminals-section { background: var(--white); }
+    .terminals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .terminal-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--gray-bg);
+      box-shadow: var(--shadow-sm);
+      transition: transform .25s, box-shadow .25s;
+      position: relative;
+      cursor: pointer;
+    }
+    .terminal-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .terminal-card img {
+      width: 100%; height: 200px; object-fit: cover;
+      display: block;
+      transition: transform .35s ease;
+    }
+    .terminal-card:hover img { transform: scale(1.05); }
+    .terminal-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(15,23,42,.8));
+      padding: 48px 20px 20px;
+    }
+    .terminal-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--white);
+    }
+    .terminal-sub { font-size: .8rem; color: var(--light); margin-top: 3px; }
+    .terminal-placeholder {
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; color: rgba(255,255,255,.3);
+    }
+
+    /* CONTACT */
+    .contact-section { background: var(--gray-bg); }
+    .contact-intro {
+      display: flex; align-items: flex-start; gap: 20px;
+      background: var(--primary); border-radius: var(--radius);
+      padding: 32px 36px; margin-bottom: 40px;
+      box-shadow: var(--shadow-md);
+    }
+    .contact-intro i { font-size: 2rem; color: var(--light); flex-shrink: 0; margin-top: 3px; }
+    .contact-intro h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--white); margin-bottom: 6px;
+    }
+    .contact-intro p { font-size: .9rem; color: rgba(255,255,255,.75); line-height: 1.6; }
+    .contact-intro a { color: var(--light); font-weight: 600; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--accent);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .contact-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .contact-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; color: var(--primary);
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .contact-card h4 i { color: var(--accent); font-size: .9rem; }
+    .contact-line {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--gray-bg);
+      font-size: .86rem;
+    }
+    .contact-line:last-child { border-bottom: none; }
+    .contact-line span { color: var(--gray-text); font-weight: 500; }
+    .contact-line a {
+      color: var(--accent); font-weight: 600; text-decoration: none;
+      transition: color .2s;
+    }
+    .contact-line a:hover { color: var(--primary); }
+
+    /* FOOTER */
+    .footer {
+      background: var(--primary);
+      padding: 60px 5% 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .footer-brand .logo-text strong { font-size: 1.4rem; }
+    .footer-brand p {
+      font-size: .9rem; line-height: 1.7;
+      color: rgba(255,255,255,.65);
+      margin: 18px 0 28px;
+      max-width: 320px;
+    }
+    .social-links { display: flex; gap: 10px; }
+    .social-link {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,.1);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--light); font-size: .9rem;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .social-link:hover { background: var(--accent); color: var(--white); }
+
+    .footer-col h5 {
+      font-size: .78rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--light);
+      margin-bottom: 18px;
+    }
+    .footer-col a {
+      display: block; color: rgba(255,255,255,.7);
+      text-decoration: none; font-size: .9rem;
+      padding: 5px 0; transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--white); }
+    .footer-col p { font-size: .88rem; color: rgba(255,255,255,.65); line-height: 1.7; }
+
+    .footer-bottom {
+      padding: 20px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .82rem; color: rgba(255,255,255,.45);
+    }
+
+    .btn-baggage {
+      background: transparent; color: var(--light);
+      border: 1.5px solid rgba(147,197,253,.35);
+      border-radius: var(--radius-sm);
+      padding: 10px 22px; font-size: .85rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, color .2s;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .btn-baggage:hover { background: rgba(147,197,253,.12); color: var(--white); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE — tablet */
+    @media (max-width: 900px) {
+      .booking-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .terminals-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* RESPONSIVE — mobile */
+    @media (max-width: 640px) {
+      .header { padding: 0 4%; height: 62px; }
+      .logo-icon { width: 36px; height: 36px; font-size: 1rem; }
+      .logo-text strong { font-size: 1rem; }
+      .logo-text span { display: none; }
+      nav { gap: 2px; }
+      nav a { padding: 7px 10px; font-size: .82rem; }
+      nav a span { display: none; }
+      nav a i { font-size: 1rem; }
+      nav a.nav-login { padding: 7px 14px; }
+
+      .hero { min-height: 75vh; padding: 0 5% 60px; }
+      .hero-badge { font-size: .72rem; padding: 6px 12px; }
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: .92rem; }
+      .hero-cta { flex-direction: column; gap: 10px; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; padding: 13px 20px; }
+
+      .stats-bar { flex-wrap: wrap; gap: 0; padding: 24px 5%; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--gray-mid); flex-basis: 50%; padding: 16px 10px; }
+      .stat-item:nth-child(odd) { border-right: 1px solid var(--gray-mid); }
+      .stat-item:nth-last-child(-n+2) { border-bottom: none; }
+      .stat-num { font-size: 1.6rem; }
+
+      section { padding: 52px 5%; }
+      .booking-section { padding: 52px 5%; }
+      .section-title { font-size: 1.5rem; }
+      .section-sub { font-size: .9rem; margin-bottom: 32px; }
+
+      .booking-card { padding: 28px 20px; border-radius: 14px; }
+      .booking-card h2 { font-size: 1.35rem; }
+      .booking-grid { grid-template-columns: 1fr; gap: 16px; }
+      .booking-actions { flex-direction: column; gap: 10px; }
+      .btn-find, .btn-refresh { width: 100%; justify-content: center; }
+
+      .terminals-grid { grid-template-columns: 1fr; gap: 16px; }
+      .terminal-card img { height: 200px; }
+      .terminal-placeholder { height: 200px; font-size: 2rem; }
+      .terminal-name { font-size: 1.05rem; }
+
+      .contact-intro { flex-direction: column; gap: 12px; padding: 24px 20px; }
+      .contact-intro i { font-size: 1.5rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 14px; }
+      .contact-card { padding: 22px 18px; }
+
+      .footer { padding: 40px 5% 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; padding-bottom: 32px; }
+      .footer-brand p { max-width: 100%; }
+      .footer-bottom { flex-direction: column; gap: 6px; text-align: center; }
+      .social-link { width: 42px; height: 42px; font-size: 1rem; }
+    }
+
+    /* RESPONSIVE — very small phones */
+    @media (max-width: 380px) {
+      .header { height: 56px; }
+      .logo-text strong { font-size: .9rem; }
+      nav a { padding: 6px 8px; }
+      .hero h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="#" class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-bus"></i></div>
+      <div class="logo-text">
+        <strong>SILVER</strong>
+        <span>Luxury Travel &amp; Freight</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#"><i class="fa-regular fa-house"></i> <span>Home</span></a>
+      <a href="#terminals"><i class="fa-solid fa-map-pin"></i> <span>Terminals</span></a>
+      <a href="#contact"><i class="fa-solid fa-phone"></i> <span>Contact</span></a>
+      <a href="login" class="nav-login"><i class="fa-regular fa-circle-user"></i> <span>Login</span></a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-star"></i>
+        Nigeria's #1 Luxury Road Travel
+      </div>
+      <h1>Travel Smarter,<br><em>Arrive in Comfort</em></h1>
+      <p>Book intercity bus tickets across Nigeria with ease. From Lagos to Kano, Abuja to Port Harcourt — Silver gets you there safely and on time.</p>
+      <div class="hero-cta">
+        <a href="#booking" class="btn-primary">
+          <i class="fa-solid fa-ticket"></i> Book a Ticket
+        </a>
+        <a href="#terminals" class="btn-outline">
+          <i class="fa-solid fa-map"></i> View Terminals
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">9+</div>
+      <div class="stat-label">Cities Covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">10K+</div>
+      <div class="stat-label">Happy Passengers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Customer Support</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Safe Journeys</div>
+    </div>
+  </div>
+
+  <!-- BOOKING -->
+  <section class="booking-section" id="booking">
+    <div class="booking-card">
+      <div class="section-label"><i class="fa-solid fa-ticket"></i> &nbsp;Quick Booking</div>
+      <h2>Book Your Travel Ticket</h2>
+      <p>Select your route and schedule below to find available seats.</p>
+
+      <div class="booking-grid">
+        <div class="form-group">
+          <label for="from"><i class="fa-solid fa-circle-dot"></i> From</label>
+          <select name="from" id="from">
+            <option value="">Select departure</option>
+            <option value="iddo">Lagos, Iddo</option>
+            <option value="agege">Lagos, Agege</option>
+            <option value="ijora">Lagos, Ijora</option>
+            <option value="seme-border">Seme Border</option>
+            <option value="ibadan">Ibadan</option>
+            <option value="kaduna">Kaduna</option>
+            <option value="abuja">Abuja</option>
+            <option value="kano">Kano</option>
+            <option value="port-harcourt">Port Harcourt</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="to"><i class="fa-solid fa-location-dot"></i> To</label>
+          <select name="to" id="to">
+            <option value="">Select destination</option>
+            <option value="iddo">Lagos, Iddo</option>
+            <option value="agege">Lagos, Agege</option>
+            <option value="ijora">Lagos, Ijora</option>
+            <option value="seme-border">Seme Border</option>
+            <option value="ibadan">Ibadan</option>
+            <option value="kaduna">Kaduna</option>
+            <option value="abuja">Abuja</option>
+            <option value="kano">Kano</option>
+            <option value="port-harcourt">Port Harcourt</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="bus-schedule"><i class="fa-regular fa-clock"></i> Bus Schedule</label>
+          <select name="bus-schedule" id="bus-schedule">
+            <option value="">Select schedule</option>
+            <option value="lagos-iddo-1">Lagos Iddo — First Bus</option>
+            <option value="lagos-iddo-2">Lagos Iddo — Second Bus</option>
+            <option value="lagos-agege-1">Lagos Agege — First Bus</option>
+            <option value="lagos-agege-2">Lagos Agege — Second Bus</option>
+            <option value="ibadan-1">Ibadan — First Bus</option>
+            <option value="ibadan-2">Ibadan — Second Bus</option>
+            <option value="kaduna-1">Kaduna — First Bus</option>
+            <option value="kaduna-2">Kaduna — Second Bus</option>
+            <option value="kaduna-3">Kaduna — Third Bus</option>
+            <option value="kano-1">Kano — First Bus</option>
+            <option value="kano-2">Kano — Second Bus</option>
+            <option value="jos-1">Jos Bus</option>
+            <option value="abuja-1">Abuja Bus</option>
+            <option value="ph-1">Port Harcourt Bus</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="booking-actions">
+        <button class="btn-find" onclick="handleSearch()">
+          <i class="fa-solid fa-magnifying-glass"></i> Find Tickets
+        </button>
+        <button class="btn-refresh" onclick="resetForm()">
+          <i class="fa-solid fa-rotate"></i> Reset
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMINALS -->
+  <section class="terminals-section" id="terminals">
+    <div class="section-label"><i class="fa-solid fa-map-pin"></i> &nbsp;Our Network</div>
+    <h2 class="section-title">Terminal Locations</h2>
+    <p class="section-sub">We operate terminals across Nigeria's major cities, giving you easy access to comfortable, reliable travel wherever you're headed.</p>
+
+    <div class="terminals-grid">
+
+      <div class="terminal-card">
+        <img src="kawo.jpg" alt="Kaduna Terminal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="terminal-placeholder" style="display:none"><i class="fa-solid fa-city"></i></div>
+        <div class="terminal-overlay">
+          <div class="terminal-name">Kaduna</div>
+          <div class="terminal-sub"><i class="fa-solid fa-location-dot"></i> Kawo Terminal</div>
+        </div>
+      </div>
+
+      <div class="terminal-card">
+        <img src="kano.webp" alt="Kano Terminal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="terminal-placeholder" style="display:none"><i class="fa-solid fa-city"></i></div>
+        <div class="terminal-overlay">
+          <div class="terminal-name">Kano</div>
+          <div class="terminal-sub"><i class="fa-solid fa-location-dot"></i> Kano Terminal</div>
+        </div>
+      </div>
+
+      <div class="terminal-card">
+        <img src="abuja.jpeg" alt="Abuja Terminal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="terminal-placeholder" style="display:none"><i class="fa-solid fa-city"></i></div>
+        <div class="terminal-overlay">
+          <div class="terminal-name">Abuja</div>
+          <div class="terminal-sub"><i class="fa-solid fa-location-dot"></i> FCT Terminal</div>
+        </div>
+      </div>
+
+      <div class="terminal-card">
+        <img src="lagos.jpg" alt="Lagos Terminal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="terminal-placeholder" style="display:none"><i class="fa-solid fa-city"></i></div>
+        <div class="terminal-overlay">
+          <div class="terminal-name">Lagos</div>
+          <div class="terminal-sub"><i class="fa-solid fa-location-dot"></i> Iddo · Agege · Ijora</div>
+        </div>
+      </div>
+
+      <div class="terminal-card">
+        <img src="ibadan.webp" alt="Ibadan Terminal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="terminal-placeholder" style="display:none"><i class="fa-solid fa-city"></i></div>
+        <div class="terminal-overlay">
+          <div class="terminal-name">Ibadan</div>
+          <div class="terminal-sub"><i class="fa-solid fa-location-dot"></i> Ibadan Terminal</div>
+        </div>
+      </div>
+
+      <div class="terminal-card">
+        <img src="jos.jpg" alt="Jos Terminal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="terminal-placeholder" style="display:none"><i class="fa-solid fa-city"></i></div>
+        <div class="terminal-overlay">
+          <div class="terminal-name">Jos</div>
+          <div class="terminal-sub"><i class="fa-solid fa-location-dot"></i> Jos Terminal</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="section-label"><i class="fa-solid fa-headset"></i> &nbsp;Get In Touch</div>
+    <h2 class="section-title">Talk to Us</h2>
+    <p class="section-sub">Our teams across Nigeria are ready to assist with bookings, courier services, and enquiries.</p>
+
+    <div class="contact-intro">
+      <i class="fa-solid fa-phone-volume"></i>
+      <div>
+        <h3>General Customer Care</h3>
+        <p>
+          Reach our support team anytime:
+          <a href="tel:09123164692">09123164692</a> &nbsp;|&nbsp;
+          <a href="tel:08106078068">08106078068</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h4><i class="fa-solid fa-location-dot"></i> Kaduna</h4>
+        <div class="contact-line"><span>Booking</span><a href="tel:09029606271">09029606271</a></div>
+        <div class="contact-line"><span>Courier</span><a href="tel:08100540653">08100540653</a></div>
+      </div>
+      <div class="contact-card">
+        <h4><i class="fa-solid fa-location-dot"></i> Kano</h4>
+        <div class="contact-line"><span>Booking</span><a href="tel:09073663003">09073663003</a></div>
+        <div class="contact-line"><span>Courier</span><a href="tel:08039110440">08039110440</a></div>
+      </div>
+      <div class="contact-card">
+        <h4><i class="fa-solid fa-location-dot"></i> Abuja</h4>
+        <div class="contact-line"><span>Booking</span><a href="tel:09163126773">09163126773</a></div>
+      </div>
+      <div class="contact-card">
+        <h4><i class="fa-solid fa-location-dot"></i> Lagos — Iddo</h4>
+        <div class="contact-line"><span>Booking</span><a href="tel:09036523041">09036523041</a></div>
+        <div class="contact-line"><span>Courier</span><a href="tel:08165495576">08165495576</a></div>
+      </div>
+      <div class="contact-card">
+        <h4><i class="fa-solid fa-location-dot"></i> Lagos — Agege</h4>
+        <div class="contact-line"><span>Booking</span><a href="tel:07063656204">07063656204</a></div>
+        <div class="contact-line"><span>Courier</span><a href="tel:07060751894">07060751894</a></div>
+      </div>
+      <div class="contact-card">
+        <h4><i class="fa-solid fa-location-dot"></i> Lagos — Ijora</h4>
+        <div class="contact-line"><span>Booking</span><a href="tel:07061537048">07061537048</a></div>
+        <div class="contact-line"><span>Courier</span><a href="tel:08135958015">08135958015</a></div>
+      </div>
+      <div class="contact-card">
+        <h4><i class="fa-solid fa-location-dot"></i> Jos</h4>
+        <div class="contact-line"><span>Booking</span><a href="tel:09014126293">09014126293</a></div>
+        <div class="contact-line"><span>Courier</span><a href="tel:08038903922">08038903922</a></div>
+      </div>
+      <div class="contact-card">
+        <h4><i class="fa-solid fa-location-dot"></i> Ibadan</h4>
+        <div class="contact-line"><span>Booking</span><a href="tel:08187155936">08187155936</a></div>
+        <div class="contact-line"><span>Courier</span><a href="tel:08187155936">08187155936</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-bus"></i></div>
+          <div class="logo-text">
+            <strong>SILVER</strong>
+            <span>Luxury Travel &amp; Freight</span>
+          </div>
+        </div>
+        <p>Nigeria's leading intercity travel and freight company — connecting cities with comfort, safety, and reliability since day one.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/silverluxurytravelandfreight" target="_blank" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://twitter.com/silverluxurytravel" target="_blank" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.instagram.com/silverluxurytravel" target="_blank" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <a href="#">Home</a>
+        <a href="#booking">Book a Ticket</a>
+        <a href="#terminals">Terminals</a>
+        <a href="#contact">Contact Us</a>
+        <a href="login">Login</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Head Office</h5>
+        <p><i class="fa-solid fa-building" style="color:var(--light);margin-right:6px"></i>Silver Luxury Travel and Freight<br>Kaduna, Nigeria</p>
+        <br>
+        <a href="tel:+2349123164692">+234 912 316 4692</a>
+        <br>
+        <button class="btn-baggage" style="margin-top:16px">
+          <i class="fa-solid fa-suitcase"></i> Baggage Policy
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Silver Luxury Travel &amp; Freight. All rights reserved.</span>
+      <span>Built with ADE</span>
+    </div>
+  </footer>
+
+  <script>
+    function handleSearch() {
+      const from = document.getElementById('from');
+      const to = document.getElementById('to');
+      const schedule = document.getElementById('bus-schedule');
+      if (!from.value || !to.value || !schedule.value) {
+        alert('Please fill in all fields to search for available tickets.');
+        return;
+      }
+      const fromText = from.options[from.selectedIndex].text;
+      const toText = to.options[to.selectedIndex].text;
+      alert('Searching tickets from ' + fromText + ' to ' + toText + '...');
+    }
+    function resetForm() {
+      document.getElementById('from').value = '';
+      document.getElementById('to').value = '';
+      document.getElementById('bus-schedule').value = '';
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = 1;
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.terminal-card, .contact-card, .stat-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity .5s ease, transform .5s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
