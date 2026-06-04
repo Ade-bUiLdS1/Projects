@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="R one Cleaning Hub - Professional cleaning services in Kaduna. Government, corporate, and residential cleaning solutions with guaranteed quality.">
+<meta name="keywords" content="cleaning services, Kaduna, janitorial services, office cleaning, residential cleaning, fumigation">
+<meta property="og:title" content="R one Cleaning Hub — Your Trusted Partner for Clean Spaces, Kaduna">
+<meta property="og:description" content="Professional cleaning solutions for government, corporate, and residential clients across Kaduna.">
 <title>R one Cleaning Hub — Your Trusted Partner for Clean Spaces, Kaduna</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -234,7 +238,7 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
 <body>
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Primary navigation">
   <div class="container">
     <div class="nav-inner">
       <div class="logo">
@@ -256,15 +260,15 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
         <a href="#contact">Contact</a>
       </div>
       <div class="nav-right">
-        <a href="tel:08061275199" class="nav-phone"><i class="ti ti-phone"></i> 0806 127 5199</a>
-        <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Now</button>
+        <a href="tel:08061275199" class="nav-phone" aria-label="Call us"><i class="ti ti-phone"></i> 0806 127 5199</a>
+        <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" aria-label="Book a cleaning service">Book Now</button>
       </div>
     </div>
   </div>
 </nav>
 
 <!-- HERO (background: cleaning crew approaching house) -->
-<section class="hero">
+<section class="hero" aria-label="Hero section">
   <div class="container">
     <div class="hero-inner">
       <div class="hero-content">
@@ -272,20 +276,20 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
         <h1>Your Trusted Partner<br>for <em>Clean Spaces</em><br>&amp; Reliable Services</h1>
         <p class="hero-sub">Professional cleaning solutions for government, corporate, and residential clients — expertly delivered across Kaduna and beyond.</p>
         <div class="hero-btns">
-          <button class="btn-white" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><i class="ti ti-calendar-check"></i> Book a Clean</button>
-          <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})"><i class="ti ti-list"></i> Our Services</button>
+          <button class="btn-white" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" aria-label="Book a cleaning"><i class="ti ti-calendar-check"></i> Book a Clean</button>
+          <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" aria-label="View our services"><i class="ti ti-list"></i> Our Services</button>
         </div>
       </div>
     </div>
   </div>
-  <div class="hero-scroll" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+  <div class="hero-scroll" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" role="button" tabindex="0" aria-label="Scroll down to services">
     <div class="scroll-dot"></div>
     <span>Scroll</span>
   </div>
 </section>
 
 <!-- TRUST BAR -->
-<div class="trust">
+<div class="trust" aria-label="Trust indicators">
   <div class="container">
     <div class="trust-inner">
       <div class="trust-item"><i class="ti ti-shield-check"></i><span>Professional &amp; Experienced Team</span></div>
@@ -308,7 +312,7 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
 
       <!-- 1. Janitorial -->
       <div class="svc-card">
-        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/6195129/pexels-photo-6195129.jpeg?auto=compress&cs=tinysrgb&w=800')">
+        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/6195129/pexels-photo-6195129.jpeg?auto=compress&cs=tinysrgb&w=800')" alt="Janitorial services team">
           <div class="svc-img-badge"><i class="ti ti-users"></i> Janitorial</div>
         </div>
         <div class="svc-body">
@@ -319,7 +323,7 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
 
       <!-- 2. Residential & Office -->
       <div class="svc-card">
-        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/6195274/pexels-photo-6195274.jpeg?auto=compress&cs=tinysrgb&w=800')">
+        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/6195274/pexels-photo-6195274.jpeg?auto=compress&cs=tinysrgb&w=800')" alt="Residential office cleaning">
           <div class="svc-img-badge"><i class="ti ti-home"></i> Residential</div>
         </div>
         <div class="svc-body">
@@ -330,7 +334,7 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
 
       <!-- 3. Post Construction -->
       <div class="svc-card">
-        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/5691510/pexels-photo-5691510.jpeg?auto=compress&cs=tinysrgb&w=800')">
+        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/5691510/pexels-photo-5691510.jpeg?auto=compress&cs=tinysrgb&w=800')" alt="Post construction cleaning">
           <div class="svc-img-badge"><i class="ti ti-building-community"></i> Construction</div>
         </div>
         <div class="svc-body">
@@ -341,7 +345,7 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
 
       <!-- 4. Upholstery -->
       <div class="svc-card">
-        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/4401535/pexels-photo-4401535.jpeg?auto=compress&cs=tinysrgb&w=800')">
+        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/4401535/pexels-photo-4401535.jpeg?auto=compress&cs=tinysrgb&w=800')" alt="Upholstery cleaning">
           <div class="svc-img-badge"><i class="ti ti-armchair"></i> Upholstery</div>
         </div>
         <div class="svc-body">
@@ -352,7 +356,7 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
 
       <!-- 5. Deep Cleaning -->
       <div class="svc-card">
-        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/6196692/pexels-photo-6196692.jpeg?auto=compress&cs=tinysrgb&w=800')">
+        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/6196692/pexels-photo-6196692.jpeg?auto=compress&cs=tinysrgb&w=800')" alt="Deep cleaning service">
           <div class="svc-img-badge"><i class="ti ti-sparkles"></i> Deep Clean</div>
         </div>
         <div class="svc-body">
@@ -363,7 +367,7 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
 
       <!-- 6. Event Cleanup -->
       <div class="svc-card">
-        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=800')">
+        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=800')" alt="Event cleanup service">
           <div class="svc-img-badge"><i class="ti ti-calendar-event"></i> Events</div>
         </div>
         <div class="svc-body">
@@ -374,7 +378,7 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
 
       <!-- 7. Fumigation -->
       <div class="svc-card">
-        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/4176539/pexels-photo-4176539.jpeg?auto=compress&cs=tinysrgb&w=800')">
+        <div class="svc-img" style="background-image:url('https://images.pexels.com/photos/4176539/pexels-photo-4176539.jpeg?auto=compress&cs=tinysrgb&w=800')" alt="Fumigation and disinfection">
           <div class="svc-img-badge"><i class="ti ti-spray"></i> Fumigation</div>
         </div>
         <div class="svc-body">
@@ -491,7 +495,7 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
     </div>
     <div class="testi-grid">
       <div class="testi-card">
-        <div class="t-stars">★★★★★</div>
+        <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
         <div class="t-text">"R one Cleaning Hub completely transformed our office. The team was punctual, professional, and thoroughly detailed. We've made them our permanent cleaning partner."</div>
         <div class="t-divider"></div>
         <div class="t-author">
@@ -500,7 +504,7 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
         </div>
       </div>
       <div class="testi-card">
-        <div class="t-stars">★★★★★</div>
+        <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
         <div class="t-text">"Excellent post-construction cleaning on our new property. They handled everything with care and the building looked brand new when they finished."</div>
         <div class="t-divider"></div>
         <div class="t-author">
@@ -509,7 +513,7 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
         </div>
       </div>
       <div class="testi-card">
-        <div class="t-stars">★★★★★</div>
+        <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
         <div class="t-text">"We use R one for all our event cleanups and they never disappoint. Always on time, always spotless. Very affordable and the team is always friendly."</div>
         <div class="t-divider"></div>
         <div class="t-author">
@@ -531,27 +535,27 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
     </div>
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Which areas in Kaduna do you serve?<span class="faq-arrow"><i class="ti ti-plus"></i></span></button>
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Which areas in Kaduna do you serve?<span class="faq-arrow"><i class="ti ti-plus"></i></span></button>
         <div class="faq-a"><div class="faq-a-inner">We currently serve all major areas across Kaduna State including Kaduna metropolis, Kakuri, Barnawa, Ungwan Rimi, Malali, Tudun Wada, and surrounding areas. Contact us to confirm coverage for your location.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">How do I book a cleaning service?<span class="faq-arrow"><i class="ti ti-plus"></i></span></button>
-        <div class="faq-a"><div class="faq-a-inner">You can book by calling <a href="tel:08061275199" class="faq-tel">0806 127 5199</a>, sending a WhatsApp message to <a href="https://wa.me/2348055777227?text=Hello%20R%20one%20Cleaning%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20your%20cleaning%20services." target="_blank" class="faq-tel">0805 577 7227</a>, emailing ronecleaningclub@gmail.com, or filling the booking form below. We'll get back to you within 30 minutes.</div></div>
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">How do I book a cleaning service?<span class="faq-arrow"><i class="ti ti-plus"></i></span></button>
+        <div class="faq-a"><div class="faq-a-inner">You can book by calling <a href="tel:08061275199" class="faq-tel">0806 127 5199</a>, sending a WhatsApp message to <a href="https://wa.me/2348055777227?text=Hello%20R%20one%20Cleaning%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20your%20cleaning%20services." target="_blank" rel="noopener" class="faq-tel">0805 577 7227</a>, emailing ronecleaningclub@gmail.com, or filling the booking form below. We'll get back to you within 30 minutes.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Do you bring your own cleaning equipment and products?<span class="faq-arrow"><i class="ti ti-plus"></i></span></button>
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Do you bring your own cleaning equipment and products?<span class="faq-arrow"><i class="ti ti-plus"></i></span></button>
         <div class="faq-a"><div class="faq-a-inner">Yes! Our team arrives fully equipped with all tools, machinery, and cleaning products required for your job. You don't need to provide anything — just let us in and we'll handle the rest.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">How much do your cleaning services cost?<span class="faq-arrow"><i class="ti ti-plus"></i></span></button>
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">How much do your cleaning services cost?<span class="faq-arrow"><i class="ti ti-plus"></i></span></button>
         <div class="faq-a"><div class="faq-a-inner">Our pricing depends on the type of service, the size of the space, and the frequency of cleaning. We offer affordable, flexible packages for all budgets. Contact us for a free, no-obligation quote.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Are your staff trained and trustworthy?<span class="faq-arrow"><i class="ti ti-plus"></i></span></button>
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Are your staff trained and trustworthy?<span class="faq-arrow"><i class="ti ti-plus"></i></span></button>
         <div class="faq-a"><div class="faq-a-inner">Absolutely. All our cleaning staff are professionally trained, uniformed, and vetted before joining our team. We take the safety and security of your home or office very seriously.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Do you offer contracts for businesses and government offices?<span class="faq-arrow"><i class="ti ti-plus"></i></span></button>
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Do you offer contracts for businesses and government offices?<span class="faq-arrow"><i class="ti ti-plus"></i></span></button>
         <div class="faq-a"><div class="faq-a-inner">Yes, we specialize in janitorial outsourcing for government agencies, corporate organizations, and residential estates. We can design a custom cleaning contract and schedule that fits your institution's requirements.</div></div>
       </div>
     </div>
@@ -566,16 +570,16 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
       <h2>Ready for a Spotless Space?</h2>
       <p>Enter your details and we'll call you back within 30 minutes to discuss your cleaning needs.</p>
       <div class="cta-form">
-        <input class="cta-input" id="cta-name" type="text" placeholder="Your full name">
-        <input class="cta-input" id="cta-phone" type="tel" placeholder="+234 phone number">
-        <button class="cta-submit" onclick="requestCall()"><i class="ti ti-send"></i> Request a Call</button>
+        <input class="cta-input" id="cta-name" type="text" placeholder="Your full name" aria-label="Full name">
+        <input class="cta-input" id="cta-phone" type="tel" placeholder="+234 phone number" aria-label="Phone number">
+        <button class="cta-submit" onclick="requestCall()" aria-label="Request a call"><i class="ti ti-send"></i> Request a Call</button>
       </div>
-      <div id="cta-success" style="display:none;margin-top:1rem;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:.85rem 1.25rem;color:#fff;font-size:14px;font-weight:500;display:none;align-items:center;gap:10px;">
+      <div id="cta-success" style="margin-top:1rem;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:.85rem 1.25rem;color:#fff;font-size:14px;font-weight:500;display:none;align-items:center;gap:10px;">
         <i class="ti ti-circle-check" style="font-size:22px;color:#A8DDB5;"></i>
         <span>Thank you! We've received your request and will call you back shortly. ✅</span>
       </div>
       <div class="cta-actions">
-        <button class="btn-wa" onclick="window.open('https://wa.me/2348055777227?text=Hello%20R%20one%20Cleaning%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20your%20cleaning%20services.','_blank')"><i class="ti ti-brand-whatsapp"></i> Chat on WhatsApp — 0805 577 7227</button>
+        <button class="btn-wa" onclick="window.open('https://wa.me/2348055777227?text=Hello%20R%20one%20Cleaning%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20your%20cleaning%20services.','_blank')" aria-label="Chat on WhatsApp"><i class="ti ti-brand-whatsapp"></i> Chat on WhatsApp — 0805 577 7227</button>
       </div>
     </div>
   </div>
@@ -593,8 +597,8 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
             <div class="footer-tagline">Cleaning Hub</div>
           </div>
         </div>
-        <div class="footer-contact-item"><i class="ti ti-phone"></i><span><a href="tel:08061275199" class="ftr-tel">0806 127 5199</a></span></div>
-        <div class="footer-contact-item"><i class="ti ti-brand-whatsapp"></i><span><a href="https://wa.me/2348055777227?text=Hello%20R%20one%20Cleaning%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20your%20cleaning%20services." target="_blank" class="ftr-tel">0805 577 7227</a></span></div>
+        <div class="footer-contact-item"><i class="ti ti-phone"></i><span><a href="tel:08061275199" class="ftr-tel" aria-label="Call phone number">0806 127 5199</a></span></div>
+        <div class="footer-contact-item"><i class="ti ti-brand-whatsapp"></i><span><a href="https://wa.me/2348055777227?text=Hello%20R%20one%20Cleaning%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20your%20cleaning%20services." target="_blank" rel="noopener" class="ftr-tel" aria-label="Chat on WhatsApp">0805 577 7227</a></span></div>
         <div class="footer-contact-item"><i class="ti ti-mail"></i><span>ronecleaningclub@gmail.com</span></div>
         <div class="footer-contact-item"><i class="ti ti-map-pin"></i><span>BZ 126, Kazaure Road, by Lagos Street Roundabout, Kaduna</span></div>
       </div>
@@ -614,7 +618,7 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
         <a href="#reviews">Reviews</a>
         <a href="#faq">FAQ</a>
         <a href="#supply">General Supply</a>
-        <a href="https://www.instagram.com/ronecleaning.hub?igsh=MXVqcDBkOW1zdGhsZw%3D%3D&utm_source=qr" target="_blank">Instagram</a>
+        <a href="https://www.instagram.com/ronecleaning.hub?igsh=MXVqcDBkOW1zdGhsZw%3D%3D&utm_source=qr" target="_blank" rel="noopener">Instagram</a>
         <a href="#contact">Contact Us</a>
       </div>
     </div>
@@ -625,12 +629,22 @@ footer{background:var(--navy-dark);padding:clamp(2rem,5vw,3.5rem) 0 0;}
   </div>
 </footer>
 
+<noscript>
+  <p>This website requires JavaScript to function properly. Please enable JavaScript in your browser settings.</p>
+</noscript>
+
 <script>
 function toggleFaq(btn){
   const item=btn.closest('.faq-item');
   const isOpen=item.classList.contains('open');
-  document.querySelectorAll('.faq-item.open').forEach(el=>el.classList.remove('open'));
-  if(!isOpen)item.classList.add('open');
+  document.querySelectorAll('.faq-item.open').forEach(el=>{
+    el.classList.remove('open');
+    el.querySelector('.faq-q').setAttribute('aria-expanded','false');
+  });
+  if(!isOpen){
+    item.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+  }
 }
 
 function requestCall(){
@@ -648,12 +662,17 @@ function requestCall(){
     setTimeout(()=>nameEl.classList.remove('shake'),350);
     valid=false;
   }
+  
   if(!phone){
     phoneEl.classList.add('error');
     setTimeout(()=>phoneEl.classList.add('shake'),10);
     setTimeout(()=>phoneEl.classList.remove('shake'),350);
     valid=false;
+  }else if(!phone.match(/^[\d\s\-\+]{10,}$/)){
+    phoneEl.classList.add('error');
+    valid=false;
   }
+  
   if(!valid) return;
 
   const msg=`Hello R one Cleaning Hub, I would like to request a call back. My name is ${name} and my phone number is ${phone}.`;
